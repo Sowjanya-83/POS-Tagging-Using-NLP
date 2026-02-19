@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>POS Highlighter – Input</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+      body {
+        background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 30%, #a18cd1 70%, #fbc2eb 100%);
+        background-size: 400% 400%;
+        animation: gradientFlow 10s ease infinite;
+        font-family: 'Poppins', sans-serif;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #fff;
+      }
+      @keyframes gradientFlow {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+      }
+      .card {
+        width: 90%;
+        max-width: 720px;
+        background: rgba(255, 255, 255, 0.12);
+        border-radius: 25px;
+        padding: 45px;
+        box-shadow: 0 10px 35px rgba(0,0,0,0.25);
+        backdrop-filter: blur(25px);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        text-align: center;
+        animation: fadeIn 1s ease-in-out;
+      }
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(15px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      h1 {
+        background: linear-gradient(90deg, #ff512f, #dd2476);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 700;
+        margin-bottom: 20px;
+        font-size: 2em;
+      }
+      textarea {
+        resize: none;
+        height: 150px;
+        background: rgba(255,255,255,0.2);
+        color: #fff;
+        border: none;
+        border-radius: 15px;
+        padding: 15px;
+        font-size: 1em;
+        transition: 0.3s;
+      }
+      textarea:focus {
+        box-shadow: 0 0 15px rgba(255,255,255,0.4);
+        outline: none;
+      }
+      textarea::placeholder { color: rgba(255,255,255,0.7); }
+      input[type="file"] {
+        background: rgba(255,255,255,0.15);
+        border-radius: 12px;
+        border: none;
+        color: #fff;
+      }
+      .btn-glow {
+        background: linear-gradient(90deg, #4776E6, #8E54E9);
+        border: none;
+        color: white;
+        border-radius: 50px;
+        padding: 12px 35px;
+        font-weight: bold;
+        font-size: 1.05em;
+        transition: all 0.4s ease;
+      }
+      .btn-glow:hover {
+        box-shadow: 0 0 25px #a29bfe;
+        transform: scale(1.05);
+      }
+      .or-text { text-align: center; font-weight: 600; color: #fff; opacity: 0.8; }
+      .footer-note { margin-top: 25px; font-size: 0.9em; color: rgba(255,255,255,0.85); }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>POS Tagging Highlighter</h1>
+      <p class="mb-4">Upload a text file or type your own paragraph to see each word highlighted by its part of speech!</p>
+
+      {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+      {% endif %}
+
+      <form action="/process" method="post" enctype="multipart/form-data">
+        <div class="mb-3 text-start">
+          <label class="form-label fw-bold">📁 Upload Text File</label>
+          <input type="file" class="form-control" name="file" accept=".txt">
+        </div>
+
+        <div class="or-text my-3">— OR —</div>
+
+        <div class="mb-3 text-start">
+          <label class="form-label fw-bold">📝 Enter Text</label>
+          <textarea name="user_text" class="form-control" placeholder="Type or paste your text here..."></textarea>
+        </div>
+
+        <div class="text-center">
+          <button type="submit" class="btn-glow mt-3">Highlight Now →</button>
+        </div>
+      </form>
+
+      <p class="footer-note">POS Highlighter</p>
+    </div>
+  </body>
+</html>
